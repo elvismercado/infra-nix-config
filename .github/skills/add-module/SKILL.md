@@ -1,10 +1,11 @@
 ---
+name: add-module
 description: "Scaffold a new Nix module with the custom.*.enable pattern. Use when adding a system or home-manager module."
-agent: "agent"
 argument-hint: "Module name, scope (nixos/hm-all/hm-linux/etc.), and which hosts to enable it on"
+disable-model-invocation: true
 ---
 
-Create a new module following the [project conventions](../copilot-instructions.md).
+Create a new module following the [project conventions](../../copilot-instructions.md).
 
 ## 1. Gather requirements
 
@@ -34,7 +35,7 @@ For home-manager modules destined for hosts on more than one OS, decide between:
 - **Option 2** — `core/<name>.nix` + `linux/<name>.nix` + `darwin/<name>.nix` trio. Required when the package differs per OS (e.g., cask on darwin), runtime semantics diverge, or `pkgs.stdenv.isDarwin` branches in an `all/` file would exceed ~5 lines.
 - **Option 3 (app façade)** — add `modules/apps/{darwin,linux}/<name>.nix` on top of an Option 2 trio when the darwin variant needs a Homebrew cask for the binary. The façade owns cask + HM injection under one host-facing toggle (`custom.app<Name>.enable`), so hosts wire the same line on every OS in `configuration/default.nix`. The underlying `custom.hm<Name>.enable` becomes internal.
 
-See [.github/instructions/cross-platform.instructions.md](../instructions/cross-platform.instructions.md) for the full decision tree, code skeletons, and do/don't checklist. Canonical exemplars: [all/git.nix](../../modules/home-manager/all/git.nix) (Option 1), [core/vscode.nix](../../modules/home-manager/core/vscode.nix) + wrappers (Option 2), and [apps/darwin/vscode.nix](../../modules/apps/darwin/vscode.nix) (Option 3).
+See [.github/instructions/cross-platform.instructions.md](../../instructions/cross-platform.instructions.md) for the full decision tree, code skeletons, and do/don't checklist. Canonical exemplars: [all/git.nix](../../../modules/home-manager/all/git.nix) (Option 1), [core/vscode.nix](../../../modules/home-manager/core/vscode.nix) + wrappers (Option 2), and [apps/darwin/vscode.nix](../../../modules/apps/darwin/vscode.nix) (Option 3).
 
 If Option 2: scaffold all three files. The option (`custom.hm<Name>.enable`) lives ONLY in `core/`. Each wrapper imports `../core/<name>.nix` and adds OS-specific config inside `lib.mkIf cfg.enable`. The `core/` file's header MUST contain: `Internal — do not import from hosts. Imported by linux/<name>.nix and darwin/<name>.nix.`
 
@@ -44,8 +45,8 @@ If Option 3: scaffold the Option 2 trio first, then add `modules/apps/darwin/<na
 
 Use the standard module template. Follow the existing patterns:
 
-- System modules: [bluetooth.nix](../../modules/systems/nixos/bluetooth.nix)
-- Home-manager modules: [gaming.nix](../../modules/home-manager/linux/gaming.nix)
+- System modules: [bluetooth.nix](../../../modules/systems/nixos/bluetooth.nix)
+- Home-manager modules: [gaming.nix](../../../modules/home-manager/linux/gaming.nix)
 
 The file must contain:
 

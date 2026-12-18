@@ -1,10 +1,13 @@
 ---
+name: nix-update-docs
 description: "Audit all documentation against the current repo structure. Use when modules, hosts, or scripts have been added, removed, or renamed."
-agent: "Plan"
 argument-hint: "Describe what changed (e.g. 'added gaming modules', 'new host FENNEC')"
+disable-model-invocation: true
 ---
 
-Audit all documentation in this repository against the actual codebase. Follow the [project conventions](../copilot-instructions.md).
+Audit all documentation in this repository against the actual codebase. Follow the [project conventions](../../copilot-instructions.md).
+
+> **Read-only:** This skill replaces a Plan-mode prompt. Do not create, edit, or delete files while running it; present the findings and stop. Make changes only after the user explicitly approves them.
 
 ## 1. Discover the current state
 

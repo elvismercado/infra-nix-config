@@ -1,10 +1,13 @@
 ---
+name: troubleshoot-log
 description: "Diagnose and fix issues from a log. Use when troubleshooting NixOS rebuild output, install logs, journal output, or any error log."
-agent: "Plan"
 argument-hint: "Paste log output, or provide a log file path"
+disable-model-invocation: true
 ---
 
-Analyze the provided log and propose fixes. Follow the [project conventions](../copilot-instructions.md).
+Analyze the provided log and propose fixes. Follow the [project conventions](../../copilot-instructions.md).
+
+> **Read-only:** This skill replaces a Plan-mode prompt. Do not create, edit, or delete files while running it; present the findings and stop. Make changes only after the user explicitly approves them.
 
 ## 1. Parse the log
 

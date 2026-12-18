@@ -1,10 +1,11 @@
 ---
+name: add-host
 description: "Scaffold a new NixOS or nix-darwin host with all required files. Use when adding a new machine to the flake."
-agent: "agent"
 argument-hint: "Hostname, OS type (NixOS/Darwin), username, hardware details"
+disable-model-invocation: true
 ---
 
-Create a new host following the [project conventions](../copilot-instructions.md).
+Create a new host following the [project conventions](../../copilot-instructions.md).
 
 ## 1. Gather requirements
 
@@ -25,8 +26,8 @@ Create `hosts/<HOSTNAME>/` with all required files.
 
 Use existing hosts as templates:
 
-- NixOS: [hosts/FENNEC/](../../hosts/FENNEC/) for structure and format
-- Darwin: [hosts/EDGE/](../../hosts/EDGE/) for structure and format
+- NixOS: [hosts/FENNEC/](../../../hosts/FENNEC/) for structure and format
+- Darwin: [hosts/EDGE/](../../../hosts/EDGE/) for structure and format
 
 ### user-settings.nix
 
@@ -176,7 +177,7 @@ sudo nixos-rebuild switch --flake .#<HOSTNAME>
 
 ## 3. Register in flake
 
-Add the host to [flake/hosts.nix](../../flake/hosts.nix):
+Add the host to [flake/hosts.nix](../../../flake/hosts.nix):
 
 - NixOS → `nixosHosts` block
 - Darwin → `darwinHosts` block

@@ -1,3 +1,9 @@
+---
+name: audit
+description: "Perform a prioritized P1–P5 audit of the infra-nix-config repo and append findings to TODO.md under a new Round heading. Use when asked to audit the repo."
+disable-model-invocation: true
+---
+
 Perform a comprehensive audit of this infra-nix-config repo. Look for issues in 5 categories:
 
 P1 — Security & Correctness: Things that could cause data loss, security holes, or wrong behavior.
