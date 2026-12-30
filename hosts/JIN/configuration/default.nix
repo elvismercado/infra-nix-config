@@ -85,7 +85,6 @@
     # Apps (cross-layer façades — see modules/apps/)
     ../../../modules/apps/linux/signal-desktop.nix
     ../../../modules/apps/linux/libreoffice.nix
-    ../../../modules/apps/linux/collabora-office.nix
     ../../../modules/apps/linux/onlyoffice.nix
     ../../../modules/apps/linux/rpi-imager.nix
     ../../../modules/apps/linux/localsend.nix
@@ -207,7 +206,6 @@
   custom.appChatgpt.enable = true;
   custom.appSignal.enable = true;
   custom.appLibreoffice.enable = true;
-  custom.appCollaboraOffice.enable = true;
   custom.appOnlyoffice.enable = true;
   custom.appRpiImager.enable = true;
   custom.appLocalsend.enable = true;
