@@ -47,6 +47,10 @@ Every Darwin module receives these via `specialArgs`:
 
 On macOS, the Nix daemon is managed by the Determinate Nix installer (not by nix-darwin). Darwin hosts should set `nix.enable = false` in their configuration to avoid conflicts — this means `nix.settings` is a no-op and modules like `enable-flakes.nix` are not needed.
 
+EDGE's `custom.sysDarBinaryCaches` module adds the nix-community and Numtide
+caches through `determinateNix.customSettings`. Nixpkgs and the Determinate
+installer retain their existing cache configuration.
+
 ## Toggleable Modules
 
 Modules use the same `custom.*` namespace pattern as NixOS. Import and enable in your host's `configuration/default.nix`:
@@ -65,6 +69,7 @@ Modules use the same `custom.*` namespace pattern as NixOS. Import and enable in
 
 | Module                                  | Option                                                                  |
 | --------------------------------------- | ----------------------------------------------------------------------- |
+| `systems/darwin/binary-caches.nix`      | `custom.sysDarBinaryCaches.enable`                                      |
 | `systems/darwin/alacritty.nix`          | `custom.sysDarAlacritty.enable`                                         |
 | `systems/darwin/brave-policies.nix`     | `custom.sysBravePolicies.enable` (managed via `custom.appBrave.enable`) |
 | `systems/darwin/control-center.nix`     | `custom.sysDarControlCenter.enable`                                     |

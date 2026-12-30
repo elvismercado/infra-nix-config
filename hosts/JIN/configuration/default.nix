@@ -8,6 +8,7 @@
 
     # Nix
     ../../../modules/systems/nixos/nix/enable-flakes.nix
+    ../../../modules/systems/nixos/nix/binary-caches.nix
     ../../../modules/systems/nixos/nix/garbage.nix
 
     # Bootloader
@@ -116,6 +117,7 @@
 
   # Nix
   custom.sysNixEnableFlakes.enable = true;
+  custom.sysNixBinaryCaches.enable = true;
   custom.sysGc.enable = true;
 
   # Bootloader

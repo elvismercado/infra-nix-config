@@ -62,6 +62,10 @@
     # determinate.url = "github:DeterminateSystems/determinate";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
 
+    # Local Nix binary-cache router for Linux hosts. Its own nixpkgs input is
+    # left independent so the ncro package follows the upstream tested stack.
+    ncro.url = "github:manic-systems/ncro";
+
     # Private overlay companion repo.
     # Holds PII-bearing per-host fields (timeZone, language, regionalFormat,
     # syncthing IDs/addresses).
@@ -134,12 +138,16 @@
       formatter = forAllSystems (
         system:
         let
-          formatterNixpkgs =
-            if system == "x86_64-darwin" then inputs.nixpkgs-intel-darwin else nixpkgs;
+          formatterNixpkgs = if system == "x86_64-darwin" then inputs.nixpkgs-intel-darwin else nixpkgs;
         in
         formatterNixpkgs.legacyPackages.${system}.nixfmt-tree
       );
 
-      inherit (configurations) nixosConfigurations darwinConfigurations homeConfigurations metadata;
+      inherit (configurations)
+        nixosConfigurations
+        darwinConfigurations
+        homeConfigurations
+        metadata
+        ;
     };
 }

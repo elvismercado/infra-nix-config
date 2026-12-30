@@ -120,7 +120,7 @@ modules/
       memory/                #   zram, earlyoom, hibernation
       mouse/                 #   Logitech
       network/               #   Wake-on-LAN, Tailscale
-      nix/                   #   Flakes, garbage collection
+      nix/                   #   Flakes, NCRO-routed binary caches, garbage collection
       power/                 #   power-profiles-daemon
       security/              #   YubiKey, fprintd
       ssd/                   #   SSD optimisations (fstrim)
@@ -128,7 +128,7 @@ modules/
       bluetooth.nix          #   Bluetooth + A2DP audio
       brave-policies.nix     #   Brave managed policies (debrand + privacy + extensions)
       pipewire.nix           #   PipeWire audio server
-    darwin/                  # Darwin-specific modules (Alacritty, Brave policies, Control Center, Dock,
+    darwin/                  # Darwin-specific modules (binary caches, Alacritty, Brave policies, Control Center, Dock,
                              #   Finder, fonts, gc, packages, Power, Security, System Preferences, Tailscale, time, Trackpad)
     shared/                  # Cross-platform modules (bash, Brave policies data, fonts, garbage, packages, ssh)
   home-manager/              # Home Manager modules (toggleable, custom.* namespace)

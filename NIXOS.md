@@ -24,6 +24,15 @@ sudo nixos-rebuild switch --flake .#LULA
 sudo nixos-rebuild switch --flake .
 ```
 
+## Binary caches
+
+All three NixOS hosts run NCRO locally as the preferred substituter. It routes
+requests to `cache.nixos.org`, the Determinate installer cache, nix-community,
+Numtide, and the NixOS CUDA cache. Nix verifies downloaded paths with the
+configured public keys; cache misses continue through Nix's normal build path.
+Numtide is enabled for later checking against the current Codex and ChatGPT
+package derivations, which may not match the builds Numtide publishes.
+
 ## How It Works
 
 1. Hosts are registered in `flake/hosts.nix` under `nixosHosts`
@@ -64,6 +73,7 @@ Modules default to `false` — importing without enabling has no effect.
 | `systems/nixos/packages.nix`                             | `custom.sysPackages.enable`                                             |
 | **Nix**                                                  |                                                                         |
 | `systems/nixos/nix/enable-flakes.nix`                    | `custom.sysNixEnableFlakes.enable`                                      |
+| `systems/nixos/nix/binary-caches.nix`                    | `custom.sysNixBinaryCaches.enable`                                      |
 | `systems/nixos/nix/garbage.nix`                          | `custom.sysGc.enable`                                                   |
 | `systems/nixos/printing.nix`                             | `custom.sysNixPrinting.enable`                                          |
 | `systems/nixos/fwupd.nix`                                | `custom.sysNixFwupd.enable`                                             |

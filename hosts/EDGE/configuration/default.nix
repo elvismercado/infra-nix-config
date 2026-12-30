@@ -23,6 +23,7 @@
     ../../../modules/systems/darwin/trackpad.nix
 
     # Darwin / System
+    ../../../modules/systems/darwin/binary-caches.nix
     ../../../modules/systems/darwin/packages.nix
     ../../../modules/systems/darwin/fonts.nix
     ../../../modules/systems/darwin/power.nix
@@ -73,6 +74,7 @@
   custom.sysDarTrackpad.enable = true;
 
   # Darwin / System
+  custom.sysDarBinaryCaches.enable = true;
   custom.sysPackages.enable = true;
   custom.sysFonts.enable = true;
   custom.sysDarPower.enable = true;

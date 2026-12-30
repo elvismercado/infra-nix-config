@@ -4,9 +4,7 @@
 # under one host-facing toggle (`custom.appSweetHome3d.enable`) shared with
 # the darwin façade.
 #
-# nixpkgs ships Sweet Home 3D as an attrset with `.application` (main
-# authoring app), `.tools`, and `.editors` — we install only the
-# authoring application here, matching what the cask provides.
+# nixpkgs exposes the authoring application directly as `pkgs.sweethome3d`.
 #
 # Usage:
 #   imports = [ ../../../modules/apps/linux/sweet-home3d.nix ];
@@ -24,9 +22,9 @@ let
   cfg = config.custom.appSweetHome3d;
 in
 {
-  options.custom.appSweetHome3d.enable = lib.mkEnableOption "Sweet Home 3D interior-design app (nixpkgs sweethome3d.application, install-only)";
+  options.custom.appSweetHome3d.enable = lib.mkEnableOption "Sweet Home 3D interior-design app (nixpkgs package, install-only)";
 
   config = lib.mkIf cfg.enable {
-    home-manager.users.${userSettings.username}.home.packages = [ pkgs.sweethome3d.application ];
+    home-manager.users.${userSettings.username}.home.packages = [ pkgs.sweethome3d ];
   };
 }
