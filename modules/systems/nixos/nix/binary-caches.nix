@@ -2,8 +2,8 @@
 #
 # NCRO races the configured upstream caches for cache metadata, remembers the
 # fastest route, and streams archives without storing package contents locally.
-# Determinate Nix may append its installer endpoint outside nix.settings; that
-# endpoint remains trusted as a direct fallback.
+# If NCRO cannot answer, Nix falls back to the same remote caches directly.
+# Determinate Nix also appends its installer endpoint from its managed config.
 #
 # Usage:
 #   imports = [ ../../../modules/systems/nixos/nix/binary-caches.nix ];
@@ -59,8 +59,14 @@
       };
     };
 
-    # Keep NCRO ahead of cache.nixos.org. Determinate Nix can append its
-    # installer cache after this setting from its managed nix.conf.
-    nix.settings.substituters = lib.mkForce [ "http://localhost:8080" ];
+    # Keep NCRO first, with direct upstream fallbacks for proxy outages or
+    # upstream timeouts. Determinate Nix appends its installer cache separately.
+    nix.settings.substituters = lib.mkForce [
+      "http://localhost:8080"
+      "https://cache.nixos.org"
+      "https://nix-community.cachix.org"
+      "https://cache.numtide.com"
+      "https://cache.nixos-cuda.org"
+    ];
   };
 }

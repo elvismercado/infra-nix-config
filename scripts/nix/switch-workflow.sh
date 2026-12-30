@@ -18,6 +18,24 @@ switch_status="not run"
 public_status="not run"
 host_results=()
 
+redact_log_stream() {
+  local line pattern token
+  local patterns=(
+    'github_pat_[[:alnum:]_-]+'
+    'gh[opusr]_[[:alnum:]_-]+'
+  )
+
+  while IFS= read -r line || [[ -n "$line" ]]; do
+    for pattern in "${patterns[@]}"; do
+      while [[ "$line" =~ $pattern ]]; do
+        token="${BASH_REMATCH[0]}"
+        line="${line//"$token"/'[REDACTED]'}"
+      done
+    done
+    printf '%s\n' "$line"
+  done | tee -a "$log_file" >&3
+}
+
 usage() {
   cat <<'USAGE'
 Usage:
@@ -197,7 +215,9 @@ start_log() {
   timestamp="$(date '+%Y-%m-%dT%H-%M-%S')"
   mkdir -p "$state_dir"
   log_file="${state_dir}/${timestamp}-${host}-${current_operation}.log"
-  exec > >(tee -a "$log_file") 2>&1
+  exec 3>&1
+  exec > >(redact_log_stream) 2>&1
+  exec 3>&-
   printf '=== Infra Nix workflow ===\n'
   printf 'operation: %s\n' "$current_operation"
   printf 'host: %s\n' "$host"
@@ -349,14 +369,14 @@ update_flake_impl() {
   cp "$repo/flake.lock" "$repo/flake.lock.upgrade-bak"
   (
     cd "$repo"
-    nix flake update "${nix_auth_args[@]}" --show-trace -v
+    nix flake update "${nix_auth_args[@]}" --show-trace
   )
   lock_status="updated"
 }
 
 check_flake_impl() {
   local repo="$1"
-  nix flake check "$repo" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+  nix flake check "$repo" "${nix_auth_args[@]}" --show-trace --print-build-logs
 }
 
 build_host() {
@@ -366,9 +386,9 @@ build_host() {
 
   local build_cmd
   if [[ "$platform" == "linux" ]]; then
-    build_cmd=(nixos-rebuild build --flake "${repo}#${host}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v)
+    build_cmd=(nixos-rebuild build --flake "${repo}#${host}" "${nix_auth_args[@]}" --show-trace --print-build-logs)
   else
-    build_cmd=(darwin-rebuild build --flake "${repo}#${host}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v)
+    build_cmd=(darwin-rebuild build --flake "${repo}#${host}" "${nix_auth_args[@]}" --show-trace --print-build-logs)
   fi
 
   local exit_code=0
@@ -437,9 +457,9 @@ switch_current_impl() {
     fi
     switch_status="staging ${hostname} for next boot"
     if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
-      sudo nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+      sudo nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs
     else
-      nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+      nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs
     fi
     switch_status="staged ${hostname} for next boot"
     staged_status="staged"
@@ -447,15 +467,15 @@ switch_current_impl() {
     switch_status="activating ${hostname}"
     if [[ "$platform" == "linux" ]]; then
       if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
-        sudo nixos-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+        sudo nixos-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs
       else
-        nixos-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+        nixos-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs
       fi
     else
       if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
-        sudo darwin-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+        sudo darwin-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs
       else
-        darwin-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v
+        darwin-rebuild switch --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs
       fi
     fi
     switch_status="activated ${hostname}"
@@ -584,9 +604,9 @@ stage_boot_impl() {
   switch_status="staging ${hostname} for next boot"
   local cmd=()
   if [[ ${EUID:-$(id -u)} -ne 0 ]]; then
-    cmd=(sudo nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v)
+    cmd=(sudo nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs)
   else
-    cmd=(nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs -v)
+    cmd=(nixos-rebuild boot --flake "${repo}#${hostname}" "${nix_auth_args[@]}" --show-trace --print-build-logs)
   fi
   "${cmd[@]}"
   switch_status="staged ${hostname} for next boot"

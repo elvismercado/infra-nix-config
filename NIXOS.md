@@ -28,8 +28,11 @@ sudo nixos-rebuild switch --flake .
 
 All three NixOS hosts run NCRO locally as the preferred substituter. It routes
 requests to `cache.nixos.org`, the Determinate installer cache, nix-community,
-Numtide, and the NixOS CUDA cache. Nix verifies downloaded paths with the
-configured public keys; cache misses continue through Nix's normal build path.
+Numtide, and the NixOS CUDA cache. Nix also queries the NixOS, nix-community,
+Numtide, and CUDA caches directly if NCRO cannot answer; Determinate Nix adds
+its installer cache as another direct fallback. Nix verifies downloaded paths
+with the configured public keys; cache misses continue through Nix's normal
+build path.
 Numtide is enabled for later checking against the current Codex and ChatGPT
 package derivations, which may not match the builds Numtide publishes.
 
