@@ -87,7 +87,7 @@ in
       # the host doesn't auto-suspend while it's running. The inhibit is
       # released when the toy exits.
       funmatrix = "${funWrap}unimatrix -s 82 -l o"; # Matrix rain (lively pace, iconic katakana set)
-      funbonsai = "${funWrap}cbonsai -lit 0.08"; # Live-growing ASCII bonsai, infinite loop, slower step
+      funbonsai = "LC_NUMERIC=C ${funWrap}cbonsai -l -i -t 0.08"; # Live-growing ASCII bonsai, infinite loop, 80 ms per step
       funhack = "${funWrap}genact"; # Fake hacking activity generator
     };
   };
