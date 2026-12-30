@@ -89,6 +89,8 @@ in
       funmatrix = "${funWrap}unimatrix -s 82 -l o"; # Matrix rain (lively pace, iconic katakana set)
       funbonsai = "LC_NUMERIC=C ${funWrap}cbonsai -l -i -t 0.08"; # Live-growing ASCII bonsai, infinite loop, 80 ms per step
       funhack = "${funWrap}genact"; # Fake hacking activity generator
+      funtrain = "${funWrap}sl"; # Steam locomotive across the terminal
+      funcowsay = "echo 'Recreate with: cowsay \"Nix is fun\" | lolcat'; ${funWrap}sh -c 'cowsay \"Nix is fun\" | lolcat'"; # Cowsay message with rainbow color, prints the command first
     };
   };
 }
