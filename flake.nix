@@ -1,16 +1,16 @@
 {
-  description = "NixOS with Home Manager";
+  description = "Cross-platform NixOS, nix-darwin, and Home Manager configuration";
 
   inputs = {
-    # nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1"; # unstable
+    # Inactive upstream equivalent: github:nixos/nixpkgs?ref=nixos-unstable
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1"; # unstable alias; pinned until flake.lock is refreshed
 
-    # nixpkgs-stable.url = "github:nixos/nixpkgs?ref=nixos-25.11";
-    nixpkgs-stable.url = "https://flakehub.com/f/NixOS/nixpkgs/*"; # latest stable
+    nixpkgs-stable.url = "https://flakehub.com/f/NixOS/nixpkgs/*"; # latest stable alias; pinned until flake.lock is refreshed
 
-    # Nixpkgs 26.05 is the final release with x86_64-darwin support.
-    # Keep this compatibility stack separate so Linux hosts can continue
-    # following current stable releases after Intel Darwin support ends.
+    # Nixpkgs 26.05 is the final release supporting x86_64-darwin, with its
+    # support window ending 2026-12-31. Keep the Nixpkgs, nix-darwin, and
+    # Home Manager 26.05 inputs together as the Intel compatibility stack;
+    # Linux hosts continue to use their selected stable or unstable inputs.
     nixpkgs-intel-darwin.url = "https://flakehub.com/f/NixOS/nixpkgs/0.2605";
 
     nix-darwin = {
@@ -19,8 +19,7 @@
     };
 
     nix-darwin-stable = {
-      # url = "github:nix-darwin/nix-darwin/nix-darwin-25.11";
-      url = "https://flakehub.com/f/nix-darwin/nix-darwin/*"; # latest stable
+      url = "https://flakehub.com/f/nix-darwin/nix-darwin/*"; # latest stable alias; pinned until flake.lock is refreshed
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
@@ -35,8 +34,7 @@
     };
 
     home-manager-stable = {
-      # url = "github:nix-community/home-manager/release-25.11";
-      url = "https://flakehub.com/f/nix-community/home-manager/*"; # latest stable
+      url = "https://flakehub.com/f/nix-community/home-manager/*"; # latest stable alias; pinned until flake.lock is refreshed
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
@@ -45,9 +43,10 @@
       inputs.nixpkgs.follows = "nixpkgs-intel-darwin";
     };
 
-    # plasma-manager follows stable inputs only. If a NixOS host ever uses
-    # channel = "unstable", a second plasma-manager input (following the unstable
-    # variants) would be needed, or the follows must be made channel-aware.
+    # plasma-manager follows stable nixpkgs and Home Manager inputs. Any KDE
+    # host using it, including standalone Home Manager hosts, must use those
+    # stable inputs. An unstable KDE host needs a second plasma-manager input
+    # following the unstable variants, or channel-aware input wiring.
     plasma-manager = {
       url = "github:nix-community/plasma-manager";
       inputs.nixpkgs.follows = "nixpkgs-stable";
@@ -89,15 +88,15 @@
     #     "is too short to be a valid store path". The bare-path-value
     #     form `url = ../foo` uses the same fetcher and is equally broken.
     #
-    #   - `git+https://github.com/...` — daemon-side fetcher shells out
-    #     to the git subprocess, which does NOT consult Nix's
-    #     `access-tokens` setting. `sudo nixos-rebuild` prompts for a
-    #     git username/password and fails. Same root cause for
-    #     `git+ssh://` (root has no SSH key for GitHub).
+    #   - `git+https://github.com/...` — in the Nix versions used during
+    #     this migration, the daemon-side Git fetcher shells out to Git,
+    #     which did not use Nix's `access-tokens` setting in this setup.
+    #     `sudo nixos-rebuild` prompted for a Git username/password and
+    #     failed. `git+ssh://` also failed because root had no GitHub SSH key.
     #
-    #   - `github:` — uses the GitHub tarball API instead of the git
-    #     protocol. This path DOES honour `access-tokens`, so the
-    #     daemon authenticates cleanly when invoked as
+    #   - `github:` — uses a GitHub tarball instead of the Git protocol.
+    #     For this input, `access-tokens` was honored when passed to the
+    #     rebuild invocation as
     #     `--option access-tokens "github.com=$(gh auth token)"`.
     #
     # ## Auth model

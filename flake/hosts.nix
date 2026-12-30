@@ -29,9 +29,9 @@ let
         inherit userSettings;
       };
 
-  # Nixpkgs 26.05 is the final release that supports x86_64-darwin.
-  # Intel Darwin hosts always use the dedicated compatibility stack;
-  # other hosts continue to follow their selected stable/unstable channel.
+  # Nixpkgs 26.05 is the final release supporting x86_64-darwin, with its
+  # support window ending 2026-12-31. Intel Darwin hosts use the dedicated
+  # 26.05 compatibility stack; other hosts use their selected channel.
   isIntelDarwin = settings: settings.system == "x86_64-darwin";
 
   selectNixpkgs =

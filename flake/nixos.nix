@@ -30,8 +30,8 @@ nixpkgs.lib.genAttrs (builtins.attrNames nixosHosts) (
           outputs = self.outputs;
           inherit inputs userSettings;
         };
-        # plasma-manager input follows nixpkgs-stable / home-manager-stable.
-        # Incompatible with channel = "unstable" hosts — see flake.nix.
+        # plasma-manager follows stable nixpkgs / Home Manager inputs, so an
+        # unstable KDE host needs separate or channel-aware input wiring.
         home-manager.sharedModules = nixpkgs.lib.optional (
           (userSettings.desktopEnvironment or null) == "kde-plasma"
         ) inputs.plasma-manager.homeModules.plasma-manager;
