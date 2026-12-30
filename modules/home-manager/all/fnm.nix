@@ -26,7 +26,7 @@ in
 
     shell = lib.mkOption {
       type = lib.types.enum [ "bash" "zsh" ];
-      default = if pkgs.stdenv.isDarwin then "zsh" else "bash";
+      default = if pkgs.stdenv.hostPlatform.isDarwin then "zsh" else "bash";
       description = "Shell receiving fnm initialization; defaults to Zsh on macOS and Bash elsewhere.";
     };
   };
