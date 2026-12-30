@@ -1,9 +1,7 @@
 # OpenLogi — Linux app façade
 # https://github.com/AprilNEA/OpenLogi
 #
-# Installs OpenLogi from the pinned upstream flake package and uses Nixpkgs'
-# built-in `programs.openlogi` module. This avoids duplicate option declarations
-# now that Nixpkgs includes its own OpenLogi module. The façade configures:
+# Uses the pinned upstream NixOS module and package. The façade configures:
 #   - `openlogi` CLI — device inventory, diagnostics, firmware info
 #   - `openlogi-agent` user service — background HID++ handling (starts with graphical-session.target)
 #   - `openlogi-desktop` GUI — launched on demand (no system tray indicator on Linux)
@@ -24,34 +22,26 @@
   config,
   inputs,
   lib,
-  userSettings,
+  pkgs,
   ...
 }:
 
 let
   cfg = config.custom.appOpenLogi;
-  openlogiPackage = inputs.openlogi.packages.${userSettings.system}.openlogi;
 in
 {
-  options.custom.appOpenLogi.enable = lib.mkEnableOption "OpenLogi Logitech device manager (upstream NixOS module, install-only)";
+  # Nixpkgs also declares `programs.openlogi`; use the upstream module's
+  # extended option set without loading that conflicting declaration.
+  disabledModules = [ "programs/openlogi.nix" ];
+  imports = [ inputs.openlogi.nixosModules.default ];
+
+  options.custom.appOpenLogi.enable = lib.mkEnableOption "OpenLogi Logitech device manager with agent autostart";
 
   config = lib.mkIf cfg.enable {
     programs.openlogi = {
       enable = true;
-      package = openlogiPackage;
-    };
-
-    systemd.user.services.openlogi-agent = {
-      description = "OpenLogi background agent";
-      wantedBy = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-      partOf = [ "graphical-session.target" ];
-
-      serviceConfig = {
-        ExecStart = lib.getExe' openlogiPackage "openlogi-agent";
-        Restart = "on-failure";
-        RestartSec = 5;
-      };
+      package = pkgs.openlogi;
+      launchAtLogin = true;
     };
   };
 }
