@@ -105,6 +105,8 @@
         # Memtest86+ — memory diagnostic tool in the boot menu.
         # Reboot and select "Memtest86+" from the GRUB menu to test RAM.
         memtest86.enable = true;
+
+        default = "saved";
       }
       // lib.optionalAttrs (config.custom.sysNixGrub.fontSize != null) {
         # Custom scalable font for the editor + menu. NixOS converts the
