@@ -2,7 +2,7 @@
 #
 # Cross-layer module that owns the Linux Steam stack under one host-facing
 # toggle (`custom.appSteam.enable`) shared with the darwin façade. Unlike
-# the HM-based Linux façades (signal, libreoffice, brave …), Steam needs
+# the HM-based Linux façades (signal, brave …), Steam needs
 # system-level config (programs.steam, GameMode, Gamescope, sysctls, udev
 # rules), so this façade lives entirely at the system layer and owns
 # everything directly — there is no separate `sysNix*` module behind it.

@@ -82,6 +82,7 @@
     ../../../modules/apps/linux/handbrake.nix
     ../../../modules/apps/linux/mpv.nix
     ../../../modules/apps/linux/discord.nix
+    ../../../modules/apps/linux/onlyoffice.nix
     ../../../modules/apps/linux/steam.nix
     ../../../modules/apps/linux/mullvad-vpn.nix
     ../../../modules/apps/linux/beeper.nix
@@ -176,6 +177,7 @@
   custom.appSyncthing.enable = true;
   custom.appHandbrake.enable = true;
   custom.appMpv.enable = true;
+  custom.appOnlyoffice.enable = true;
   custom.appDiscord.enable = true;
   custom.appSteam.enable = true;
   custom.appMullvadVpn.enable = false;

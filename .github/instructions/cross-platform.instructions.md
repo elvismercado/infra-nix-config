@@ -265,7 +265,7 @@ When an app has **no settings worth managing declaratively** — it stores its p
 - `modules/apps/linux/<name>.nix` — declares `custom.app<Name>.enable`; on enable, adds the package directly to `home-manager.users.${userSettings.username}.home.packages`.
 - `modules/apps/darwin/<name>.nix` — declares `custom.app<Name>.enable`; on enable, adds the cask name directly to `homebrew.casks`.
 
-No `modules/home-manager/{core,linux,darwin}/<name>.nix` files at all. Saves two files and an option per app. Use this whenever the answer to "what would `programs.<name>` configure for us?" is "nothing useful" — Signal Desktop, LibreOffice, Raspberry Pi Imager, LocalSend, Yubico Authenticator are the canonical exemplars (see `modules/apps/{linux,darwin}/{signal-desktop,libreoffice,rpi-imager,localsend,yubico-authenticator}.nix`).
+No `modules/home-manager/{core,linux,darwin}/<name>.nix` files at all. Saves two files and an option per app. Use this whenever the answer to "what would `programs.<name>` configure for us?" is "nothing useful" — Signal Desktop, ONLYOFFICE, Raspberry Pi Imager, LocalSend, and Yubico Authenticator are the canonical exemplars (see `modules/apps/{linux,darwin}/{signal-desktop,onlyoffice,rpi-imager,localsend,yubico-authenticator}.nix`).
 
 The mkEnableOption description should end with `"… (install-only)"` so the toggle's nature is visible at a glance in host config and option docs. Promote an install-only façade to the full Option 3 trio later if/when the app grows declarative settings worth managing — the host-facing toggle name (`custom.app<Name>.enable`) doesn't change.
 

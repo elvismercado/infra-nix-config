@@ -93,10 +93,10 @@
       # modules/apps/darwin/insync.nix (toggle custom.appInsync.enable).
       # `rustdesk` cask is owned by the Option 3 app façade at
       # modules/apps/darwin/rustdesk.nix (toggle custom.appRustdesk.enable).
-      # `libreoffice`, `localsend`, `onlyoffice`, `raspberry-pi-imager`, and
+      # `localsend`, `onlyoffice`, `raspberry-pi-imager`, and
       # `yubico-authenticator` casks are owned by Option 3 app façades under
-      # modules/apps/darwin/ (toggles custom.appLibreoffice.enable,
-      # custom.appLocalsend.enable, custom.appOnlyoffice.enable,
+      # modules/apps/darwin/ (toggles custom.appLocalsend.enable,
+      # custom.appOnlyoffice.enable,
       # custom.appRpiImager.enable, custom.appYubicoAuthenticator.enable).
       # `sweet-home3d` cask is owned by the Option 3 app façade at
       # modules/apps/darwin/sweet-home3d.nix (toggle custom.appSweetHome3d.enable).
