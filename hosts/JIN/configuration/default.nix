@@ -137,10 +137,10 @@
   # custom.sysNixPlymouthThemeAdi1090x.theme = "circuit";
 
   # Kernel
-  custom.sysNixZenKernel.enable = true;
+  # custom.sysNixZenKernel.enable = true;
   # custom.sysNixLatestKernel.enable = true;
-  # custom.sysNixXanmodKernel.enable = true;
-  # custom.sysNixXanmodKernel.variant = "mainline"; # 6.18.54
+  custom.sysNixXanmodKernel.enable = true;
+  custom.sysNixXanmodKernel.variant = "mainline"; # 6.18.54
   # custom.sysNixLinux7Kernel.enable = true;
 
   # Hardware
