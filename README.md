@@ -152,7 +152,7 @@ modules/
                              #   ProtonMail Bridge, Raspberry Pi Imager, Shotcut, Signal,
                              #   Spotify, Steam, Sweet Home 3D, Syncthing, Thunderbird, VS Code,
                              #   Yubico Authenticator (cask + HM config)
-    linux/                   #   Beeper, Brave, Collabora Office, Discord, Ferdium, HandBrake, Insync, LibreOffice,
+    linux/                   #   Beeper, Brave, Collabora Office, Discord, Euro-Office, Ferdium, HandBrake, Insync, LibreOffice,
                              #   LibreWolf, LocalSend, Moonlight, Mullvad VPN, Nextcloud, OpenLogi,
                              #   ProtonMail Bridge, Raspberry Pi Imager, Shotcut, Signal,
                              #   Spotify, Steam, Sweet Home 3D, Syncthing, Thunderbird, VS Code,
